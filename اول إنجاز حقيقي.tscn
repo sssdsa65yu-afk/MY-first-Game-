@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://vfuap16r810o"]
+
+[ext_resource type="PackedScene" uid="uid://d0wwdrnyyu2ew" path="res://1997_fso_polonez_mr97_lp (1).glb" id="1_ayx0r"]
+[ext_resource type="Script" uid="uid://bsb7ndsiglqgk" path="res://character_body_3d.gd" id="1_kd6yv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7b7a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7b7a"]
+albedo_color = Color(0.5342713, 0.52923536, 0.5001904, 1)
+albedo_texture_msdf = true
+
+[sub_resource type="Gradient" id="Gradient_8swed"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gyc6d"]
+gradient = SubResource("Gradient_8swed")
+
+[node name="Node3D" type="Node3D" unique_id=2124283838]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=709723745]
+script = ExtResource("1_kd6yv")
+
+[node name="Sketchfab_Scene2" parent="CharacterBody3D" unique_id=438884589 instance=ExtResource("1_ayx0r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18898654, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=497679956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_g7b7a")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=995807366]
+transform = Transform3D(-0.99283916, -0.027585566, 0.116230235, 0, 0.9729725, 0.23092097, -0.11945891, 0.22926739, -0.9660052, 0.2757702, 1.2704039, -0.001814127)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1211793921]
+use_collision = true
+size = Vector3(40, 0.5, 200)
+material = SubResource("StandardMaterial3D_g7b7a")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=47233884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.869309, -0.9991704)
+shadow_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1228086783]
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer" unique_id=675501183]
+position = Vector2(512, 439)
+scale = Vector2(0.4, 0.4)
+texture_normal = SubResource("GradientTexture2D_gyc6d")
+action = "ui_left"
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="CanvasLayer" unique_id=956319789]
+position = Vector2(150, 450)
+scale = Vector2(-0.434, 0.4)
+texture_normal = SubResource("GradientTexture2D_gyc6d")
+action = "ui_right"
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="CanvasLayer" unique_id=57055797]
+position = Vector2(850, 450)
+scale = Vector2(-0.434, 0.4)
+texture_normal = SubResource("GradientTexture2D_gyc6d")
+action = "ui_down"
+
+[node name="TouchScreenButton4" type="TouchScreenButton" parent="CanvasLayer" unique_id=1412105232]
+position = Vector2(1000, 450)
+scale = Vector2(-0.434, 0.4)
+texture_normal = SubResource("GradientTexture2D_gyc6d")
+action = "ui_up"
